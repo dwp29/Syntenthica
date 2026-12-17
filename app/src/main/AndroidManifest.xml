@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <application android:label="MUSE Revive" android:theme="@style/AppTheme" android:usesCleartextTraffic="false" android:allowBackup="false">
+        <activity android:name=".Profile5Activity" android:process=":profile5" android:exported="false" />
+        <activity android:name=".Profile4Activity" android:process=":profile4" android:exported="false" />
+        <activity android:name=".Profile3Activity" android:process=":profile3" android:exported="false" />
+        <activity android:name=".Profile2Activity" android:process=":profile2" android:exported="false" />
+        <activity android:name=".Profile1Activity" android:process=":profile1" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+    </application>
+</manifest>
