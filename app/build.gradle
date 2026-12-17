@@ -3,6 +3,26 @@ plugins { id 'com.android.application' }
 android {
     namespace 'ai.muse.manager'
     compileSdk 35
+    def signingValues = ['MUSE_KEYSTORE_PATH', 'MUSE_KEYSTORE_PASSWORD', 'MUSE_KEY_ALIAS', 'MUSE_KEY_PASSWORD'].collect { System.getenv(it) }
+    def hasAnySigningValue = signingValues.any { it != null && !it.isEmpty() }
+    def hasSigning = signingValues.every { it != null && !it.isEmpty() }
+    if (hasAnySigningValue && !hasSigning) throw new GradleException('Konfigurasi penandatanganan release tidak lengkap.')
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(signingValues[0])
+                storePassword signingValues[1]
+                keyAlias signingValues[2]
+                keyPassword signingValues[3]
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (hasSigning) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
     defaultConfig {
         applicationId 'ai.muse.manager'
         minSdk 28

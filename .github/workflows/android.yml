@@ -20,3 +20,23 @@ jobs:
         with:
           name: muse-revive-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Build release APK
+        env:
+          MUSE_KEYSTORE_BASE64: ${{ secrets.MUSE_KEYSTORE_BASE64 }}
+          MUSE_KEYSTORE_PASSWORD: ${{ secrets.MUSE_KEYSTORE_PASSWORD }}
+          MUSE_KEY_ALIAS: ${{ secrets.MUSE_KEY_ALIAS }}
+          MUSE_KEY_PASSWORD: ${{ secrets.MUSE_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$MUSE_KEYSTORE_BASE64" ]]; then
+            export MUSE_KEYSTORE_PATH="$RUNNER_TEMP/muse-release.jks"
+            trap 'rm -f "$MUSE_KEYSTORE_PATH"' EXIT
+            printf '%s' "$MUSE_KEYSTORE_BASE64" | base64 --decode > "$MUSE_KEYSTORE_PATH"
+          fi
+          gradle assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muse-revive-release
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
